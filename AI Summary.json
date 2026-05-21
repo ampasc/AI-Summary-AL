@@ -2,36 +2,57 @@
   {
     "repo": "ALSignaturePad",
     "file": "Cod50109.WebServiceMgt.al",
-    "summary": "This AL codeunit \"Web Service Mgt.\" contains a procedure GetOauthToken that performs an OAuth 2.0 client credentials flow to obtain an access token from a Microsoft identity platform endpoint.\n\nKey steps:\n- Defines OAuth endpoint URL, client ID, client secret, and resource URL using Labels.\n- Constructs an HTTP POST request to the token URL.\n- Sets the content type header to 'application/x-www-form-urlencoded'.\n- Builds the request body with grant_type, client_id, client_secret, and resource parameters.\n- Sends the request using HttpClient.\n- Reads the response content as text and displays it via a Message (presumably the access token JSON).\n\nBottom line: The code's purpose is to retrieve an OAuth access token for authenticating to the Business Central API using client credentials authorization."
+    "object_type": "codeunit",
+    "object_id": "50109",
+    "object_name": "\"Web",
+    "summary": "This AL codeunit \"Web Service Mgt.\" contains a procedure GetOauthToken that performs an OAuth 2.0 client credentials flow to obtain an access token.\n\n- It sets up an HTTP POST request to a token endpoint URL (TokenURL).\n- Uses predefined labels for ClientId, ClientSecret, and Resource.\n- Constructs the request body with grant_type=client_credentials and client credentials.\n- Configures the HTTP request headers to \"application/x-www-form-urlencoded\".\n- Sends the request using HttpClient.\n- If successful, reads the JSON response containing the OAuth token and displays it in a message.\n\nBottom line: This code sample implements the logic to request and retrieve an OAuth 2.0 access token from Azure AD for authenticating API calls to Business Central."
   },
   {
     "repo": "ALSignaturePad",
     "file": "Pag50100.WSResponseList.al",
-    "summary": "This AL code defines a list page \"WS Response List\" based on the \"WS Response\" table. The page shows a repeater group with two fields: No and JSON Response. The JSON Response field has a lookup trigger that reads the entire content of the JSON Response Blob, concatenates it line by line, and shows it in a message dialog.\n\nThere is also an action \"Save Sample JSON\" in the Processing area, which retrieves the current WS Response record by No, creates an OutStream on its JSON Response field, and writes a hardcoded JSON text sample into that field, then modifies the record.\n\nBottom line: This page lists WS Response records, allows viewing the full JSON response content via lookup, and provides an action to insert a predefined sample JSON into the response field."
+    "object_type": "page",
+    "object_id": "50100",
+    "object_name": "\"WS",
+    "summary": "This AL code defines a List page \"WS Response List\" for the table \"WS Response.\" The page displays a repeater group showing two fields: No and \"JSON Response.\" The \"JSON Response\" field has a custom OnLookup trigger that streams and concatenates the JSON content from the BLOB field and displays it in a message box.\n\nAdditionally, there is an action button \"Save Sample JSON\" under the Processing area. When triggered, it retrieves the current record by No, writes a hardcoded JSON string into the \"JSON Response\" field using an OutStream, and then modifies the record to save the change.\n\nBottom line: This page allows users to list \"WS Response\" records, view their JSON responses as text via lookup, and save a predefined sample JSON string to a response record."
   },
   {
     "repo": "ALSignaturePad",
     "file": "Pag50130.SignaturePad.al",
-    "summary": "This AL page object defines a \"Signature Pad\" card page used to capture and save signatures linked to a specific posted sales shipment.\n\nKey functionalities include:\n- A user control \"SignaturePad\" that allows capturing signatures.\n- After a signature is saved, the base64 image string (with a prefix removed) is decoded and stored in the \"Signature Image\" field of the corresponding \"Sales Shipment Header\" record.\n- Actions:\n  - Clear: clears the signature pad.\n  - Undo: undoes the last signature stroke.\n  - Save Signature: triggers saving the current signature.\n  - Update Profile: updates the current user's personalization profile and session settings.\n\nA variable stores the Posted Shipment No to link the signature to the correct shipment header, and a procedure allows setting this shipment number.\n\nBottom line: This code enables capturing, saving, and managing digital signatures associated with posted sales shipments within the ERP system."
+    "object_type": "page",
+    "object_id": "50130",
+    "object_name": "\"Signature",
+    "summary": "This AL page object \"Signature Pad\" defines a card page used to capture, display, and manage handwritten signatures related to a posted sales shipment.\n\nKey points:\n- It contains a user control \"SignaturePad_Ctrl\" for signature input.\n- When a signature is saved (AfterSaveSignature trigger), it decodes a base64 image string (removing the prefix) and writes the image stream into the \"Signature Image\" field of a Sales Shipment Header record identified by PostedShipmentNo.\n- It provides actions to Clear the pad, Undo last stroke, Save the signature, and an unrelated \"Update Profile\" action to update user personalization and session settings.\n- The page has a method to set the PostedShipmentNo, linking the signature to a specific shipment.\n\nBottom line: This code facilitates capturing, saving, and managing handwritten signatures tied to a posted sales shipment within the ERP system."
   },
   {
     "repo": "ALSignaturePad",
     "file": "Pag130-Ext50100.PostedSalesShipmentExt.al",
-    "summary": "This AL code defines a page extension (ID 50100) for the \"Posted Sales Shipment\" page. \n\n- It adds a new field called \"Signature Image\" after the \"Work Description\" field in the layout, displaying a signature image related to the shipment.\n- It introduces two new actions after the existing \"&Print\" action:\n  1. \"Record Signature\" — Opens a modal page \"Signature Pad\" allowing the user to capture a signature for the current posted shipment.\n  2. \"Get Token\" — Calls a codeunit \"Web Service Mgt.\" to retrieve an OAuth token, presumably for web service authentication.\n\n**Bottom line:** This extension enhances the Posted Sales Shipment page to capture and display customer signatures and provides functionality to retrieve an OAuth token for authentication."
+    "object_type": "pageextension",
+    "object_id": "50100",
+    "object_name": "\"PostedSalesShipmentExt\"",
+    "summary": "This AL code extends the \"Posted Sales Shipment\" page by adding a new field and two actions:\n\n- Layout: Adds a new field \"Signature Image\" after the \"Work Description\" field to display a signature image.\n- Actions: Adds two actions after the standard \"&Print\" action:\n  - \"Record Signature\": Opens a modal page \"Signature Pad\" linked to the current posted shipment number, allowing the user to capture a signature.\n  - \"Get Token\": Calls a method to retrieve an OAuth token via the \"Web Service Mgt.\" codeunit.\n\nBottom line: This page extension enables capturing and displaying a signature image on the Posted Sales Shipment page and includes functionality to obtain an OAuth token for web service interactions."
   },
   {
     "repo": "ALSignaturePad",
     "file": "Tab50100.WSResponse.al",
-    "summary": "This AL code defines a table called \"WS Response\" with ID 50100. The table has two fields: \n- No (Integer): serves as the primary key.\n- JSON Response (Blob): stores JSON data as a blob subtype.\n\nThe primary key is the No field, and the table's data classification is marked as \"ToBeClassified.\"\n\nBottom line: This code defines a table structure for storing web service responses, uniquely identified by a number, with the response data stored in JSON format."
+    "object_type": "table",
+    "object_id": "50100",
+    "object_name": "\"WS",
+    "summary": "This AL code defines a table called \"WS Response\" with the ID 50100. It contains two fields:\n- No (Integer): serves as the primary key.\n- JSON Response (Blob subtype Json): holds a JSON response data.\n\nThe table's primary key is the No field, which is clustered. Both fields are marked with DataClassification = ToBeClassified.\n\nBottom line: This code defines a table to store JSON responses identified by an integer key, likely from a web service interaction."
   },
   {
     "repo": "ALSignaturePad",
     "file": "Tab110-Ext50100.SalesShipmentHeaderExt.al",
-    "summary": "This code defines a table extension for the \"Sales Shipment Header\" table in Dynamics 365 Business Central. It adds a new field called \"Signature Image\" of type Blob with a Bitmap subtype, intended to store image data.\n\nBottom line: The purpose of this code is to extend the sales shipment header with a field to store a signature image."
+    "object_type": "tableextension",
+    "object_id": "50100",
+    "object_name": "\"SalesShipmentHeaderExt\"",
+    "summary": "This code defines a table extension for the \"Sales Shipment Header\" table in an AL-based ERP system. It adds a new field called \"Signature Image\" with a data type of Blob, specifically intended to store bitmap images. The field's data classification is set to \"ToBeClassified.\"\n\nBottom line: The code extends the \"Sales Shipment Header\" table by adding a field to store a signature image as a bitmap."
   },
   {
     "repo": "ALSignaturePad",
     "file": "ControlAddIn.SignaturePad_Ctrl.al",
-    "summary": "This AL control add-in defines a UI component called \"SignaturePad_Ctrl\" with fixed dimensions (700x300) and allows stretching and shrinking both vertically and horizontally. It references two JavaScript files for signature pad functionality and a CSS stylesheet for styling. The add-in declares:\n\n- An event `OnControlAddInReady` to signal readiness.\n- Two procedures: `SaveSignature` (accepts an image as text) and `ClearPad`, `Undo` for signature manipulation.\n- An event `AfterSaveSignature` triggered after saving the signature.\n\nBottom line: This code defines a signature capture control add-in for recording, saving, clearing, and undoing user signatures with custom scripts and styling."
+    "object_type": "controladdin",
+    "object_id": "\"SignaturePad_Ctrl\"",
+    "object_name": "",
+    "summary": "This AL control add-in defines a custom control named \"SignaturePad_Ctrl\" designed for capturing signatures with fixed dimensions (700x300 pixels). It includes external JavaScript files ('signature_pad.umd.js' and 'procedure.js') and a CSS stylesheet for styling. The control exposes events and procedures to handle interaction: \n- OnControlAddInReady event signals when the control is ready,\n- SaveSignature procedure accepts a signature image as text input,\n- AfterSaveSignature event fires after saving a signature,\n- ClearPad and Undo procedures to clear or undo signature strokes.\n\nBottom line: This code sets up a signature pad control add-in with fixed size, scripting, and events to capture, save, clear, and undo user signatures within a Business Central environment."
   }
 ]
