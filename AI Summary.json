@@ -1,0 +1,37 @@
+[
+  {
+    "repo": "ALSignaturePad",
+    "file": "Cod50109.WebServiceMgt.al",
+    "summary": "TEST"
+  },
+  {
+    "repo": "ALSignaturePad",
+    "file": "Pag50100.WSResponseList.al",
+    "summary": "TEST"
+  },
+  {
+    "repo": "ALSignaturePad",
+    "file": "Pag50130.SignaturePad.al",
+    "summary": "TEST"
+  },
+  {
+    "repo": "ALSignaturePad",
+    "file": "Pag130-Ext50100.PostedSalesShipmentExt.al",
+    "summary": "TEST"
+  },
+  {
+    "repo": "ALSignaturePad",
+    "file": "Tab50100.WSResponse.al",
+    "summary": "TEST"
+  },
+  {
+    "repo": "ALSignaturePad",
+    "file": "Tab110-Ext50100.SalesShipmentHeaderExt.al",
+    "summary": "TEST"
+  },
+  {
+    "repo": "ALSignaturePad",
+    "file": "ControlAddIn.SignaturePad_Ctrl.al",
+    "summary": "TEST"
+  }
+]
